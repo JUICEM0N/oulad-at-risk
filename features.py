@@ -1,5 +1,6 @@
 import os
 
+import numpy as np
 import pandas as pd
 
 from config import AT_RISK_RESULTS, CUTOFF_FRACTION, FEATURES_FILE, INTERACTION_TYPES, PROCESSED_DIR
@@ -10,6 +11,8 @@ NOT_FEATURES = KEYS + ["cutoff", "at_risk"]
 
 # clicks in this many days before the cut-off count as recent activity
 RECENT_DAYS = 14
+
+CLICK_COLUMNS = ["eng_clicks", "eng_materials", "int_clicks", "recent_clicks", "pre_course_clicks"]
 
 
 def cutoff_days(courses):
@@ -89,6 +92,12 @@ def build_features():
     data = data.fillna(0)
     data["assess_missed"] = data["n_due"] - data["assess_submitted"]
     data = data.drop(columns="n_due")
+
+    # log1p(x) = log(1 + x), so 0 clicks stays 0
+    data[CLICK_COLUMNS] = np.log1p(data[CLICK_COLUMNS])
+
+    # one 0/1 column per course, since clicks mean different things in different courses
+    data = pd.concat([data, pd.get_dummies(data["code_module"], prefix="module", dtype=int)], axis=1)
 
     # keep the label as the last column
     return data[[c for c in data.columns if c != "at_risk"] + ["at_risk"]]
