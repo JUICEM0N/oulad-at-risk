@@ -1,0 +1,21 @@
+Done: Random Forest
+Done: XGBoost
+Done: Logistic Regression
+Done: SVM
+Done: Naive Bayes
+              model              check  precision  recall    f1  roc_auc
+      Random Forest         main setup      0.801   0.733 0.765    0.891
+      Random Forest           no SMOTE      0.845   0.694 0.762    0.892
+      Random Forest grouped by student      0.801   0.734 0.766    0.891
+            XGBoost         main setup      0.792   0.722 0.755    0.882
+            XGBoost           no SMOTE      0.806   0.698 0.748    0.883
+            XGBoost grouped by student      0.794   0.719 0.754    0.883
+Logistic Regression         main setup      0.753   0.771 0.762    0.890
+Logistic Regression           no SMOTE      0.826   0.685 0.749    0.890
+Logistic Regression grouped by student      0.753   0.772 0.763    0.891
+                SVM         main setup      0.794   0.750 0.771    0.890
+                SVM           no SMOTE      0.875   0.657 0.751    0.885
+                SVM grouped by student      0.798   0.748 0.772    0.891
+        Naive Bayes         main setup      0.682   0.687 0.684    0.826
+        Naive Bayes           no SMOTE      0.699   0.664 0.681    0.825
+        Naive Bayes grouped by student      0.682   0.687 0.684    0.826

@@ -1,0 +1,132 @@
+Random Forest trial 1/25: f1 0.765, 44s
+Random Forest trial 2/25: f1 0.769, 40s
+Random Forest trial 3/25: f1 0.767, 47s
+Random Forest trial 4/25: f1 0.766, 41s
+Random Forest trial 5/25: f1 0.766, 42s
+Random Forest trial 6/25: f1 0.764, 42s
+Random Forest trial 7/25: f1 0.765, 41s
+Random Forest trial 8/25: f1 0.765, 42s
+Random Forest trial 9/25: f1 0.766, 42s
+Random Forest trial 10/25: f1 0.765, 42s
+Random Forest trial 11/25: f1 0.765, 44s
+Random Forest trial 12/25: f1 0.764, 43s
+Random Forest trial 13/25: f1 0.766, 45s
+Random Forest trial 14/25: f1 0.766, 42s
+Random Forest trial 15/25: f1 0.768, 40s
+Random Forest trial 16/25: f1 0.767, 40s
+Random Forest trial 17/25: f1 0.766, 41s
+Random Forest trial 18/25: f1 0.765, 40s
+Random Forest trial 19/25: f1 0.766, 40s
+Random Forest trial 20/25: f1 0.764, 41s
+Random Forest trial 21/25: f1 0.764, 41s
+Random Forest trial 22/25: f1 0.766, 41s
+Random Forest trial 23/25: f1 0.766, 41s
+Random Forest trial 24/25: f1 0.767, 41s
+Random Forest trial 25/25: f1 0.766, 42s
+XGBoost trial 1/25: f1 0.755, 5s
+XGBoost trial 2/25: f1 0.758, 5s
+XGBoost trial 3/25: f1 0.754, 5s
+XGBoost trial 4/25: f1 0.757, 5s
+XGBoost trial 5/25: f1 0.755, 5s
+XGBoost trial 6/25: f1 0.757, 5s
+XGBoost trial 7/25: f1 0.752, 5s
+XGBoost trial 8/25: f1 0.755, 5s
+XGBoost trial 9/25: f1 0.751, 5s
+XGBoost trial 10/25: f1 0.753, 5s
+XGBoost trial 11/25: f1 0.756, 5s
+XGBoost trial 12/25: f1 0.755, 5s
+XGBoost trial 13/25: f1 0.755, 5s
+XGBoost trial 14/25: f1 0.752, 5s
+XGBoost trial 15/25: f1 0.754, 5s
+XGBoost trial 16/25: f1 0.756, 5s
+XGBoost trial 17/25: f1 0.755, 5s
+XGBoost trial 18/25: f1 0.751, 5s
+XGBoost trial 19/25: f1 0.753, 5s
+XGBoost trial 20/25: f1 0.755, 5s
+XGBoost trial 21/25: f1 0.756, 5s
+XGBoost trial 22/25: f1 0.756, 5s
+XGBoost trial 23/25: f1 0.754, 5s
+XGBoost trial 24/25: f1 0.756, 5s
+XGBoost trial 25/25: f1 0.755, 5s
+Logistic Regression trial 1/25: f1 0.762, 2s
+Logistic Regression trial 2/25: f1 0.762, 2s
+Logistic Regression trial 3/25: f1 0.763, 2s
+Logistic Regression trial 4/25: f1 0.763, 2s
+Logistic Regression trial 5/25: f1 0.762, 2s
+Logistic Regression trial 6/25: f1 0.762, 2s
+Logistic Regression trial 7/25: f1 0.763, 2s
+Logistic Regression trial 8/25: f1 0.762, 2s
+Logistic Regression trial 9/25: f1 0.761, 2s
+Logistic Regression trial 10/25: f1 0.762, 2s
+Logistic Regression trial 11/25: f1 0.762, 2s
+Logistic Regression trial 12/25: f1 0.762, 2s
+Logistic Regression trial 13/25: f1 0.762, 2s
+Logistic Regression trial 14/25: f1 0.762, 2s
+Logistic Regression trial 15/25: f1 0.762, 2s
+Logistic Regression trial 16/25: f1 0.762, 2s
+Logistic Regression trial 17/25: f1 0.762, 2s
+Logistic Regression trial 18/25: f1 0.762, 2s
+Logistic Regression trial 19/25: f1 0.762, 2s
+Logistic Regression trial 20/25: f1 0.763, 2s
+Logistic Regression trial 21/25: f1 0.762, 2s
+Logistic Regression trial 22/25: f1 0.762, 2s
+Logistic Regression trial 23/25: f1 0.762, 2s
+Logistic Regression trial 24/25: f1 0.762, 2s
+Logistic Regression trial 25/25: f1 0.762, 2s
+SVM trial 1/25: f1 0.771, 70s
+SVM trial 2/25: f1 0.773, 71s
+SVM trial 3/25: f1 0.772, 70s
+SVM trial 4/25: f1 0.771, 69s
+SVM trial 5/25: f1 0.770, 70s
+SVM trial 6/25: f1 0.773, 73s
+SVM trial 7/25: f1 0.772, 74s
+SVM trial 8/25: f1 0.771, 72s
+SVM trial 9/25: f1 0.772, 72s
+SVM trial 10/25: f1 0.772, 70s
+SVM trial 11/25: f1 0.770, 72s
+SVM trial 12/25: f1 0.773, 72s
+SVM trial 13/25: f1 0.771, 71s
+SVM trial 14/25: f1 0.772, 69s
+SVM trial 15/25: f1 0.772, 70s
+SVM trial 16/25: f1 0.771, 69s
+SVM trial 17/25: f1 0.771, 69s
+SVM trial 18/25: f1 0.773, 70s
+SVM trial 19/25: f1 0.771, 70s
+SVM trial 20/25: f1 0.771, 71s
+SVM trial 21/25: f1 0.771, 72s
+SVM trial 22/25: f1 0.772, 69s
+SVM trial 23/25: f1 0.772, 70s
+SVM trial 24/25: f1 0.771, 69s
+SVM trial 25/25: f1 0.770, 70s
+Naive Bayes trial 1/25: f1 0.684, 2s
+Naive Bayes trial 2/25: f1 0.684, 2s
+Naive Bayes trial 3/25: f1 0.683, 1s
+Naive Bayes trial 4/25: f1 0.683, 1s
+Naive Bayes trial 5/25: f1 0.684, 2s
+Naive Bayes trial 6/25: f1 0.683, 2s
+Naive Bayes trial 7/25: f1 0.684, 2s
+Naive Bayes trial 8/25: f1 0.685, 2s
+Naive Bayes trial 9/25: f1 0.683, 2s
+Naive Bayes trial 10/25: f1 0.682, 2s
+Naive Bayes trial 11/25: f1 0.685, 2s
+Naive Bayes trial 12/25: f1 0.683, 2s
+Naive Bayes trial 13/25: f1 0.683, 2s
+Naive Bayes trial 14/25: f1 0.685, 2s
+Naive Bayes trial 15/25: f1 0.684, 2s
+Naive Bayes trial 16/25: f1 0.684, 2s
+Naive Bayes trial 17/25: f1 0.683, 2s
+Naive Bayes trial 18/25: f1 0.683, 2s
+Naive Bayes trial 19/25: f1 0.683, 2s
+Naive Bayes trial 20/25: f1 0.684, 2s
+Naive Bayes trial 21/25: f1 0.683, 2s
+Naive Bayes trial 22/25: f1 0.685, 2s
+Naive Bayes trial 23/25: f1 0.683, 2s
+Naive Bayes trial 24/25: f1 0.684, 1s
+Naive Bayes trial 25/25: f1 0.682, 1s
+                     precision_mean  precision_std  recall_mean  recall_std  f1_mean  f1_std  roc_auc_mean  roc_auc_std  trials
+model                                                                                                                          
+Logistic Regression           0.753          0.001        0.772       0.001    0.762   0.000         0.890        0.000      25
+Naive Bayes                   0.680          0.002        0.687       0.001    0.684   0.001         0.825        0.001      25
+Random Forest                 0.800          0.001        0.735       0.002    0.766   0.001         0.891        0.001      25
+SVM                           0.797          0.002        0.748       0.001    0.772   0.001         0.890        0.000      25
+XGBoost                       0.793          0.003        0.720       0.002    0.755   0.002         0.883        0.001      25

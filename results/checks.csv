@@ -1,0 +1,16 @@
+model,check,precision,recall,f1,roc_auc
+Random Forest,main setup,0.8006,0.733,0.7652,0.8908
+Random Forest,no SMOTE,0.8449,0.6937,0.7618,0.892
+Random Forest,grouped by student,0.8008,0.7345,0.7661,0.8915
+XGBoost,main setup,0.7917,0.722,0.7552,0.8823
+XGBoost,no SMOTE,0.8064,0.6981,0.7483,0.8828
+XGBoost,grouped by student,0.7935,0.7192,0.7545,0.8834
+Logistic Regression,main setup,0.7526,0.7714,0.7618,0.8903
+Logistic Regression,no SMOTE,0.8261,0.6849,0.7488,0.8902
+Logistic Regression,grouped by student,0.7534,0.7721,0.7626,0.8906
+SVM,main setup,0.7941,0.7498,0.7713,0.8901
+SVM,no SMOTE,0.8752,0.6571,0.7506,0.8848
+SVM,grouped by student,0.7976,0.7478,0.7718,0.8907
+Naive Bayes,main setup,0.6817,0.6871,0.6843,0.8262
+Naive Bayes,no SMOTE,0.699,0.6642,0.6811,0.8254
+Naive Bayes,grouped by student,0.6823,0.6865,0.6843,0.8261
