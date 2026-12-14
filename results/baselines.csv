@@ -1,0 +1,4 @@
+rule,flagged,precision,recall,f1
+flag anyone who missed an assessment,8315,0.717,0.6469,0.6802
+flag anyone with no clicks in the last 14 days,5830,0.823,0.5206,0.6378
+flag every student,24601,0.3746,1.0,0.5451
