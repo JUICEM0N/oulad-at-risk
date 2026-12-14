@@ -23,10 +23,9 @@ def load_tables():
         "student_registration": read("studentRegistration"),
         "student_assessment": read("studentAssessment"),
     }
-    # studentVle has about 10 million rows, so only the needed columns are read with small types
+    # studentVle has about 10 million rows, so it is read with small types
     tables["student_vle"] = read(
         "studentVle",
-        usecols=KEYS + ["id_site", "date", "sum_click"],
         dtype={"code_module": "category", "code_presentation": "category",
                "id_student": "int32", "id_site": "int32", "date": "int16", "sum_click": "int32"},
     )

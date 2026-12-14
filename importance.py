@@ -37,9 +37,13 @@ def chart(table):
     print("Saved", IMPORTANCE_CHART)
 
 
-if __name__ == "__main__":
+def main():
     data = pd.read_csv(FEATURES_FILE)
     table = importance_table(data[feature_columns(data)], data["at_risk"])
     table.round(4).to_csv(IMPORTANCE_FILE)
     print(table.round(3).to_string())
     chart(table)
+
+
+if __name__ == "__main__":
+    main()

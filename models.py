@@ -11,11 +11,11 @@ MODEL_NAMES = ["Random Forest", "XGBoost", "Logistic Regression", "SVM", "Naive 
 
 
 def build_model(name, seed):
-    # default settings for now; n_jobs=1 because the folds already run in parallel
+    # n_jobs=1 because cross_validate already runs the folds in parallel
     if name == "Random Forest":
         return RandomForestClassifier(n_estimators=200, random_state=seed, n_jobs=1)
     if name == "XGBoost":
-        return XGBClassifier(n_estimators=200, eval_metric="logloss", random_state=seed, n_jobs=1)
+        return XGBClassifier(n_estimators=200, random_state=seed, n_jobs=1)
     if name == "Logistic Regression":
         return LogisticRegression(max_iter=1000)
     if name == "SVM":
@@ -26,8 +26,8 @@ def build_model(name, seed):
 
 
 def build_pipeline(name, seed):
-    # SMOTE is a pipeline step, so it only runs when the pipeline is fit on the training folds.
-    # Predicting on the test fold skips it, so the test fold keeps the real class balance.
+    # SMOTE only runs during fit, so only the training folds are resampled
+    # and the test fold keeps the real class balance
     return Pipeline([
         ("scale", StandardScaler()),
         ("smote", SMOTE(random_state=seed)),

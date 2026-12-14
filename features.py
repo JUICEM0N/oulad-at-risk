@@ -12,7 +12,8 @@ NOT_FEATURES = KEYS + ["cutoff", "at_risk"]
 # clicks in this many days before the cut-off count as recent activity
 RECENT_DAYS = 14
 
-CLICK_COLUMNS = ["eng_clicks", "eng_materials", "int_clicks", "recent_clicks", "pre_course_clicks"]
+# skewed counts that get log scaled
+LOG_COLUMNS = ["eng_clicks", "eng_materials", "int_clicks", "recent_clicks", "pre_course_clicks"]
 
 
 def cutoff_days(courses):
@@ -38,7 +39,7 @@ def vle_features(tables, cutoffs):
     clicks["interaction"] = clicks["activity_type"].isin(INTERACTION_TYPES)
 
     # engagement: course material (everything that is not a forum)
-    material = clicks[~clicks["interaction"]].groupby(KEYS)
+    material = clicks[~clicks["interaction"]].groupby(KEYS, observed=True)
     engagement = pd.DataFrame({
         "eng_clicks": material["sum_click"].sum(),
         "eng_active_days": material["date"].nunique(),
@@ -46,14 +47,15 @@ def vle_features(tables, cutoffs):
     })
 
     # interaction: discussion forums
-    forum = clicks[clicks["interaction"]].groupby(KEYS)
+    forum = clicks[clicks["interaction"]].groupby(KEYS, observed=True)
     interaction = pd.DataFrame({
         "int_clicks": forum["sum_click"].sum(),
         "int_active_days": forum["date"].nunique(),
     })
 
-    recent = clicks[clicks["date"] > clicks["cutoff"] - RECENT_DAYS].groupby(KEYS)["sum_click"].sum()
-    before_start = clicks[clicks["date"] < 0].groupby(KEYS)["sum_click"].sum()
+    # recent and pre-course clicks count every page, forum included
+    recent = clicks[clicks["date"] > clicks["cutoff"] - RECENT_DAYS].groupby(KEYS, observed=True)["sum_click"].sum()
+    before_start = clicks[clicks["date"] < 0].groupby(KEYS, observed=True)["sum_click"].sum()
     other = pd.DataFrame({"recent_clicks": recent, "pre_course_clicks": before_start})
 
     return engagement.join(interaction, how="outer").join(other, how="outer").reset_index()
@@ -88,13 +90,13 @@ def build_features():
     data = data.merge(assessments, on=KEYS, how="left").merge(n_due, on=PRESENTATION, how="left")
 
     # no rows means no clicks or no submissions before the cut-off, so those counts are 0
-    # assess_mean_score is also set to 0 when nothing was submitted (a tradeoff to document)
+    # assess_mean_score is also 0 when nothing was submitted or every score is missing
     data = data.fillna(0)
     data["assess_missed"] = data["n_due"] - data["assess_submitted"]
     data = data.drop(columns="n_due")
 
-    # log1p(x) = log(1 + x), so 0 clicks stays 0
-    data[CLICK_COLUMNS] = np.log1p(data[CLICK_COLUMNS])
+    # log(1 + x) keeps 0 at 0 and pulls in the few very large counts
+    data[LOG_COLUMNS] = np.log1p(data[LOG_COLUMNS])
 
     # one 0/1 column per course, since clicks mean different things in different courses
     data = pd.concat([data, pd.get_dummies(data["code_module"], prefix="module", dtype=int)], axis=1)
@@ -107,7 +109,7 @@ def feature_columns(data):
     return [c for c in data.columns if c not in NOT_FEATURES]
 
 
-if __name__ == "__main__":
+def main():
     os.makedirs(PROCESSED_DIR, exist_ok=True)
     data = build_features()
     data.to_csv(FEATURES_FILE, index=False)
@@ -115,3 +117,7 @@ if __name__ == "__main__":
     print("At-risk:", data["at_risk"].sum(), "Not at-risk:", (data["at_risk"] == 0).sum())
     print("Features:", feature_columns(data))
     print("Saved to", FEATURES_FILE)
+
+
+if __name__ == "__main__":
+    main()
