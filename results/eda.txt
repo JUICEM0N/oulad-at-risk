@@ -1,0 +1,81 @@
+Courses (module presentations): 22
+code_module code_presentation  module_presentation_length
+        AAA             2013J                         268
+        AAA             2014J                         269
+        BBB             2013J                         268
+        BBB             2014J                         262
+        BBB             2013B                         240
+        BBB             2014B                         234
+        CCC             2014J                         269
+        CCC             2014B                         241
+        DDD             2013J                         261
+        DDD             2014J                         262
+        DDD             2013B                         240
+        DDD             2014B                         241
+        EEE             2013J                         268
+        EEE             2014J                         269
+        EEE             2014B                         241
+        FFF             2013J                         268
+        FFF             2014J                         269
+        FFF             2013B                         240
+        FFF             2014B                         241
+        GGG             2013J                         261
+        GGG             2014J                         269
+        GGG             2014B                         241
+
+Student-course registrations: 32593
+final_result
+Pass           12361
+Withdrawn      10156
+Fail            7052
+Distinction     3024
+
+Final result by module (row %):
+final_result  Distinction  Fail  Pass  Withdrawn
+code_module                                     
+AAA                   5.9  12.2  65.1       16.8
+BBB                   8.6  22.3  38.9       30.2
+CCC                  11.2  17.6  26.6       44.5
+DDD                   6.1  22.5  35.5       35.9
+EEE                  12.1  19.2  44.1       24.6
+FFF                   8.6  22.0  38.4       31.0
+GGG                  15.6  28.7  44.1       11.5
+
+Assessment types:
+assessment_type
+TMA     106
+CMA      76
+Exam     24
+
+VLE activity types (clicks):
+activity_type
+oucontent         11206803
+forumng            7973390
+quiz               6981240
+homepage           6949064
+subpage            3411582
+resource           1110132
+ouwiki              894512
+url                 566702
+oucollaborate       108974
+glossary             87962
+questionnaire        64764
+externalquiz         64292
+page                 63631
+dataplus             47468
+ouelluminate         39028
+dualpane             20716
+htmlactivity          9239
+folder                5420
+sharedsubpage          171
+repeatactivity           9
+
+Students still registered at the cut-off: 24601 of 32593
+final_result
+Pass           12361
+Fail            7044
+Distinction     3024
+Withdrawn       2172
+at_risk
+not at-risk    15385
+at-risk         9216

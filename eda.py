@@ -1,5 +1,5 @@
 from features import cutoff_days, students
-from load_data import load_tables
+from load_data import KEYS, load_tables
 
 
 def main():
@@ -23,8 +23,9 @@ def main():
     print(clicks.groupby("activity_type")["sum_click"].sum().sort_values(ascending=False).to_string())
 
     cutoffs = cutoff_days(tables["courses"])
-    kept = students(tables, cutoffs)
+    kept = students(tables, cutoffs).merge(info[KEYS + ["final_result"]], on=KEYS)
     print("\nStudents still registered at the cut-off:", len(kept), "of", len(info))
+    print(kept["final_result"].value_counts().to_string())
     print(kept["at_risk"].value_counts().rename({0: "not at-risk", 1: "at-risk"}).to_string())
 
 
