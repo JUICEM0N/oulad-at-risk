@@ -13,7 +13,7 @@ METRICS = ["precision", "recall", "f1", "roc_auc"]
 
 
 def finished_runs():
-    # the full run takes hours, so finished (model, trial) pairs are skipped if the script is restarted
+    # finished (model, trial) pairs are skipped, so a stopped run picks up where it left off
     if not os.path.exists(FOLD_SCORES_FILE):
         return set()
     scores = pd.read_csv(FOLD_SCORES_FILE)
@@ -24,7 +24,8 @@ def run_trial(name, trial, X, y):
     # each trial reshuffles the data into new folds with a different seed
     seed = SEED + trial
     folds = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=seed)
-    result = cross_validate(build_pipeline(name, seed), X, y, cv=folds, scoring=METRICS, n_jobs=-1)
+    result = cross_validate(build_pipeline(name, seed), X, y, cv=folds, scoring=METRICS,
+                            n_jobs=-1, error_score="raise")
     rows = []
     for fold in range(N_FOLDS):
         row = {"model": name, "trial": trial, "fold": fold}
@@ -56,6 +57,8 @@ def main():
     y = data["at_risk"]
     os.makedirs(RESULTS_DIR, exist_ok=True)
     done = finished_runs()
+    if done:
+        print("Skipping", len(done), "trials already saved in", FOLD_SCORES_FILE)
 
     for name in args.models:
         for trial in range(args.trials):

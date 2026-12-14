@@ -18,7 +18,8 @@ def without_smote(name, seed):
 
 
 def run(pipeline, folds, X, y, groups=None):
-    result = cross_validate(pipeline, X, y, cv=folds, groups=groups, scoring=METRICS, n_jobs=-1)
+    result = cross_validate(pipeline, X, y, cv=folds, groups=groups, scoring=METRICS,
+                            n_jobs=-1, error_score="raise")
     return {metric: result["test_" + metric].mean() for metric in METRICS}
 
 
