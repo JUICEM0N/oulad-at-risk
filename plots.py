@@ -21,20 +21,23 @@ METRIC_LABELS = ["Precision", "Recall", "F1", "ROC-AUC"]
 def metrics_chart():
     # error bars are the std over trials
     summary = pd.read_csv(SUMMARY_FILE, index_col="model")
+    # a quick run with --models may have saved only some of the models
+    names = [name for name in MODEL_NAMES if name in summary.index]
     x = np.arange(len(METRICS))
     width = 0.15
     fig, ax = plt.subplots(figsize=(9, 4.5))
-    for i, name in enumerate(MODEL_NAMES):
+    for i, name in enumerate(names):
         means = [summary.loc[name, metric + "_mean"] for metric in METRICS]
         stds = [summary.loc[name, metric + "_std"] for metric in METRICS]
-        offset = (i - (len(MODEL_NAMES) - 1) / 2) * width
+        offset = (i - (len(names) - 1) / 2) * width
         ax.bar(x + offset, means, width, yerr=stds, capsize=2, label=name)
     ax.set_xticks(x)
     ax.set_xticklabels(METRIC_LABELS)
     ax.set_ylim(0, 1)
     ax.set_ylabel("Mean over trials")
-    ax.set_title("Mean of each metric over 25 trials of 10-fold cross-validation")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=len(MODEL_NAMES), fontsize=8)
+    trials = summary["trials"].max()
+    ax.set_title(f"Mean of each metric over {trials} trials of {N_FOLDS}-fold cross-validation")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=len(names), fontsize=8)
     fig.tight_layout()
     fig.savefig(METRICS_CHART, dpi=150)
     print("Saved", METRICS_CHART)
@@ -69,6 +72,10 @@ def roc_chart():
     print("Saved", ROC_CHART)
 
 
-if __name__ == "__main__":
+def main():
     metrics_chart()
     roc_chart()
+
+
+if __name__ == "__main__":
+    main()
