@@ -9,7 +9,7 @@ logistic regression, SVM and naive Bayes. The full write-up is in the report sub
 ## Status
 
 Complete. Every requirement of the 1-person option and every step of my project plan is done.
-No known bugs. See Known issues for things to be aware of.
+No known bugs, although the report has a Known issues section that describes some of the code's limitations.
 
 ## Files, by step of the project plan
 
@@ -43,8 +43,6 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-If PowerShell says running scripts is disabled, run
-`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first.
 
 macOS or Linux:
 
@@ -67,12 +65,12 @@ Then run the scripts in this order:
 | `python importance.py` | feature importance table and chart | under a minute |
 | `python plots.py` | the metrics chart and the ROC curves | a few minutes |
 
-If download_data.py fails (for example with a certificate error on macOS), download the zip from the
+If download_data.py fails, download the zip from the
 UCI page below and unzip the CSV files into data/raw.
 
 results/ already holds the output of the full run. evaluate.py skips any trial already saved in
 results/fold_scores.csv and says how many it skipped, so on a fresh clone (after features.py) it only
-prints the saved summary. To run the full experiment again (about 51 minutes on 2 CPU cores, 37 on 8),
+prints the saved summary. To run the full experiment again,
 delete results/fold_scores.csv first. For a quick check instead, delete it and run:
 
 ```
